@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f4">
+  <title>Mi mundo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --rose: #d94f78;
+      --deep-rose: #a52e56;
+      --ink: #55283a;
+      --paper: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe1ea 0, transparent 38%),
+        radial-gradient(ellipse at 88% 82%, #f8d3df 0, transparent 40%),
+        linear-gradient(135deg, #fff8f8, #fff0f4 52%, #fff8f6);
+      color: var(--ink);
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .heart-field {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -3rem;
+      color: #e87998;
+      opacity: 0;
+      animation: float-up var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      left: var(--left);
+      font-size: var(--size);
+      text-shadow: 0 2px 12px rgba(181, 56, 94, 0.15);
+    }
+
+    @keyframes float-up {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      12% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(36px, -112vh, 0) rotate(24deg);
+      }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 28px 18px;
+    }
+
+    .card {
+      width: min(100%, 760px);
+      padding: clamp(28px, 6vw, 58px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      background: var(--paper);
+      box-shadow: 0 24px 80px rgba(119, 41, 69, 0.14);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      animation: appear 500ms ease both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--rose);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2 {
+      color: var(--deep-rose);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: clamp(3rem, 11vw, 6rem);
+      line-height: 1;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 7vw, 3.35rem);
+      line-height: 1.15;
+    }
+
+    .intro-copy {
+      margin-bottom: 30px;
+      color: #835568;
+      font-size: 1.06rem;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 25px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e66c8e, #ca3f6c);
+      box-shadow: 0 9px 22px rgba(202, 63, 108, 0.24);
+      color: white;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .primary-button:hover {
+      box-shadow: 0 12px 26px rgba(202, 63, 108, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .primary-button:focus-visible,
+    .photo-slot:focus-within {
+      outline: 3px solid #8e3155;
+      outline-offset: 4px;
+    }
+
+    .back-button {
+      display: block;
+      margin: 22px auto 0;
+      padding: 8px 12px;
+      background: transparent;
+      color: #986276;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .story-card {
+      width: min(100%, 900px);
+      padding: clamp(24px, 5vw, 48px);
+    }
+
+    .progress {
+      margin: 0 0 28px;
+      color: #986276;
+      font-size: 0.9rem;
+    }
+
+    .phrase {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #65374a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      line-height: 1.65;
+      animation: appear 450ms ease both;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 14px;
+      margin: 0 auto 26px;
+      text-align: left;
+    }
+
+    .photo-slot {
+      position: relative;
+      display: grid;
+      min-height: 150px;
+      overflow: hidden;
+      place-items: center;
+      border: 1.5px dashed #df91a8;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #551b29, #fdeaf0);
+      color: #a25370;
+      text-align: center;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .photo-slot:hover {
+      border-color: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .final-message {
+      margin: 28px 0 0;
+      color: var(--deep-rose);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      line-height: 1.2;
+      animation: appear 650ms ease both;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .photo-slot {
+        min-height: 125px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart-field" aria-hidden="true"></div>
+  <main>
+    <section class="card" id="welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">Una pequeña sorpresa para ti</p>
+      <h1 id="welcome-title">Mi mundo</h1>
+      <p class="intro-copy">Hay algo que quiero contarte, mi amor.</p>
+      <button class="primary-button" id="open-surprise" type="button">Abrir <span aria-hidden="true">♥</span></button>
+    </section>
+
+    <section class="card hidden" id="question" aria-labelledby="question-title">
+      <p class="eyebrow">Lo que siento por ti</p>
+      <h2 id="question-title">¿Qué es Lorena para mí?</h2>
+      <p class="intro-copy">La respuesta está en cada una de estas palabras.</p>
+      <button class="primary-button" id="start-story" type="button">Descubrirlo <span aria-hidden="true">♥</span></button>
+      <button class="back-button" data-go="welcome" type="button">Volver</button>
+    </section>
+
+    <section class="card story-card hidden" id="story" aria-labelledby="story-title">
+      <p class="eyebrow" id="story-title">Un pedacito de mi corazón</p>
+      <p class="progress" id="progress" aria-live="polite"></p>
+      <p class="phrase" id="phrase" aria-live="polite"></p>
+      <div class="photo-grid" id="photo-grid" aria-label="Espacios para tus seis fotos"></div>
+      <p class="final-message hidden" id="final-message">Te amo mucho, mi amor <span aria-hidden="true">♥</span></p>
+      <button class="back-button hidden" id="previous-phrase" type="button">Frase anterior</button>
+      <button class="primary-button" id="next-phrase" type="button">Siguiente <span aria-hidden="true">♥</span></button>
+      <button class="back-button" data-go="question" type="button">Volver a la pregunta</button>
+    </section>
+  </main>
+
+  <script>
+    const phrases = [
+      "Lorena es alguien a quien, desde que conozco, se volvió todo para mí.",
+      "Una persona a quien quiero y amo bastante.",
+      "La chica con quien quiero pasar mil y una aventuras que quedan por venir.",
+      "Quiero crecer y convivir a su lado.",
+      "Cuidarla y protegerla siempre.",
+      "Estar ahí para ella, como ella también lo está para mí."
+    ];
+    const pages = ["welcome", "question", "story"];
+    const welcome = document.getElementById("welcome");
+    const question = document.getElementById("question");
+    const story = document.getElementById("story");
+    const phraseElement = document.getElementById("phrase");
+    const progressElement = document.getElementById("progress");
+    const photoGrid = document.getElementById("photo-grid");
+    const nextButton = document.getElementById("next-phrase");
+    const previousButton = document.getElementById("previous-phrase");
+    const finalMessage = document.getElementById("final-message");
+    const photoSlots = [];
+    let phraseIndex = -1;
+
+    function showPage(pageId) {
+      pages.forEach((id) => document.getElementById(id).classList.toggle("hidden", id !== pageId));
+    }
+
+    function addPhotoSlot(number) {
+      const slot = document.createElement("div");
+      slot.className = "photo-slot hidden";
+      const image = document.createElement("img");
+      image.src = `images/Picture ${number}.jpeg`;
+      image.alt = `Foto ${number}`;
+      slot.appendChild(image);
+      photoGrid.appendChild(slot);
+      return slot;
+    }
+
+    function showPhrase(index) {
+      phraseIndex = index;
+      phraseElement.textContent = phrases[index];
+      phraseElement.classList.remove("hidden");
+      progressElement.textContent = `Frase ${index + 1} de ${phrases.length}`;
+      photoSlots.forEach((slot, slotIndex) => {
+        slot.classList.toggle("hidden", slotIndex !== index);
+      });
+      finalMessage.classList.add("hidden");
+      nextButton.classList.remove("hidden");
+      nextButton.textContent = index === phrases.length - 1 ? "Ver mensaje final ♥" : "Siguiente ♥";
+      previousButton.classList.toggle("hidden", index === 0);
+    }
+
+    function advanceStory() {
+      if (phraseIndex < phrases.length - 1) {
+        showPhrase(phraseIndex + 1);
+        return;
+      }
+
+      phraseElement.classList.add("hidden");
+      photoSlots[phraseIndex].classList.add("hidden");
+      progressElement.textContent = "Y esto es solo el comienzo...";
+      finalMessage.classList.remove("hidden");
+      nextButton.classList.add("hidden");
+      previousButton.classList.remove("hidden");
+    }
+
+    document.getElementById("open-surprise").addEventListener("click", () => showPage("question"));
+    document.getElementById("start-story").addEventListener("click", () => {
+      showPage("story");
+      if (phraseIndex === -1) {
+        phrases.forEach((_, index) => photoSlots.push(addPhotoSlot(index + 1)));
+        showPhrase(0);
+      }
+    });
+    nextButton.addEventListener("click", advanceStory);
+    previousButton.addEventListener("click", () => {
+      if (finalMessage.classList.contains("hidden")) {
+        showPhrase(phraseIndex - 1);
+      } else {
+        showPhrase(phrases.length - 1);
+      }
+    });
+    document.querySelectorAll("[data-go]").forEach((button) => {
+      button.addEventListener("click", () => showPage(button.dataset.go));
+    });
+
+    const heartField = document.querySelector(".heart-field");
+    for (let i = 0; i < 22; i += 1) {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = "♥";
+      heart.style.setProperty("--left", `${Math.random() * 100}%`);
+      heart.style.setProperty("--size", `${12 + Math.random() * 20}px`);
+      heart.style.setProperty("--duration", `${11 + Math.random() * 13}s`);
+      heart.style.setProperty("--delay", `${-Math.random() * 22}s`);
+      heartField.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download7audio/2022/08/15/audio_1e0f3b7c8d.mp3?filename=romantic-piano-11013.mp3" type=""audio/mpeg">++++++++++
+
+
+
+
+
+  
+</audio>
